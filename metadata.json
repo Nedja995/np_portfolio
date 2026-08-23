@@ -1,0 +1,8 @@
+{
+  "name": "Developer Portfolio & Product Showcase",
+  "description": "A lightweight, mobile-responsive static portfolio website with individual product presentation pages, GitHub release downloads, multi-service donation integration, and custom themes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
