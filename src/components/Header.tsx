@@ -14,7 +14,6 @@ import {
   ChevronDown,
   Sparkles,
   ArrowLeft,
-  Settings,
 } from 'lucide-react';
 
 interface HeaderProps {
@@ -22,7 +21,6 @@ interface HeaderProps {
   activeProductId: string | null;
   onNavigateHome: () => void;
   onOpenDonation: () => void;
-  onOpenCustomizer?: () => void;
 }
 
 export const Header: React.FC<HeaderProps> = ({
@@ -30,7 +28,6 @@ export const Header: React.FC<HeaderProps> = ({
   activeProductId,
   onNavigateHome,
   onOpenDonation,
-  onOpenCustomizer,
 }) => {
   const { themeMode, setThemeMode, resolvedTheme } = useTheme();
   const [themeDropdownOpen, setThemeDropdownOpen] = useState(false);
@@ -240,19 +237,6 @@ export const Header: React.FC<HeaderProps> = ({
             <Heart className="w-3.5 h-3.5 fill-white/80" />
             <span>Sponsor</span>
           </button>
-
-          {/* Optional Profile Customizer / JSON Export button */}
-          {onOpenCustomizer && (
-            <button
-              id="header-customizer-btn"
-              onClick={onOpenCustomizer}
-              className="p-1.5 rounded-lg border text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition-colors app-card cursor-pointer"
-              title="Edit Profile & Export JSON for GitHub Pages"
-              aria-label="Customize Portfolio"
-            >
-              <Settings className="w-4 h-4" />
-            </button>
-          )}
         </div>
       </div>
     </header>

@@ -8,7 +8,6 @@ import { ProductCard } from './components/ProductCard';
 import { ProductShowcase } from './components/ProductShowcase';
 import { DonationSection } from './components/DonationSection';
 import { DonationModal } from './components/DonationModal';
-import { CustomizerModal } from './components/CustomizerModal';
 import { Footer } from './components/Footer';
 import { PackageOpen, Sparkles, PlusCircle } from 'lucide-react';
 
@@ -35,7 +34,6 @@ export function AppContent() {
   const [searchTerm, setSearchTerm] = useState<string>('');
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [isDonationModalOpen, setIsDonationModalOpen] = useState<boolean>(false);
-  const [isCustomizerOpen, setIsCustomizerOpen] = useState<boolean>(false);
 
   // Synchronize hash routing with active product view
   useEffect(() => {
@@ -126,7 +124,6 @@ export function AppContent() {
         activeProductId={activeProductId}
         onNavigateHome={navigateHome}
         onOpenDonation={() => setIsDonationModalOpen(true)}
-        onOpenCustomizer={() => setIsCustomizerOpen(true)}
       />
 
       {/* Main Content Area */}
@@ -208,15 +205,6 @@ export function AppContent() {
         isOpen={isDonationModalOpen}
         onClose={() => setIsDonationModalOpen(false)}
         donation={data.donation}
-      />
-
-      {/* Portfolio Config / Exporter Modal */}
-      <CustomizerModal
-        isOpen={isCustomizerOpen}
-        onClose={() => setIsCustomizerOpen(false)}
-        data={data}
-        onSave={handleSaveData}
-        onReset={handleResetData}
       />
     </div>
   );
